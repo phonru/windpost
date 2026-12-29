@@ -1,0 +1,62 @@
+'use strict';
+const a=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+const {browserTest}=require('../tools/browser.cjs');
+const root=path.resolve(__dirname,'..'),tmp=path.join(root,'.studio','windpost-qa');
+fs.mkdirSync(tmp,{recursive:true});
+const input=path.resolve(process.argv[2]||path.join(root,'releases','windpost-1.0.0.html'));
+const original=fs.readFileSync(input),copy=path.join(tmp,'sky.html');fs.writeFileSync(copy,original);
+browserTest(copy,async(page,context,url)=>{
+  await context.setOffline(true);
+  const q=s=>page.locator(s),txt=s=>q(s).innerText(),key=k=>page.keyboard.press(k);
+  const btn=k=>q('[data-action="'+k+'"]'),select=k=>btn(k).click();
+  const shot=f=>page.screenshot({path:path.join(tmp,f+'.png'),fullPage:true});
+  async function width(width,height=900){
+    await page.setViewportSize({width,height});
+    a.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
+  }
+  a.equal(await txt('#title'),'灯塔的回信');await width(1400);await shot('desk');
+  await width(390,835);await shot('mobile');await width(320,680);
+  await key('Space');a.equal(await txt('#length'),'0 / 2 列');
+  a.equal(await q('.scanned').getAttribute('data-action'),'U');
+  await page.waitForTimeout(280);
+  await page.keyboard.down('Space');a.equal(await txt('#length'),'1 / 2 列');
+  await page.keyboard.down('Space');await page.waitForTimeout(1950);
+  a.equal(await txt('#length'),'1 / 2 列');a.equal(await q('.scanned').getAttribute('data-action'),'U');
+  await page.keyboard.up('Space');await q('.scanned[data-action=D]').waitFor();
+  await key('Space');a.equal(await txt('#full'),'全戳纪念章 1 / 18');a.ok(await btn('next').isVisible());
+  await key('Escape');await width(1200);await select('next');a.equal(await txt('#title'),'倒影之间');
+  await q('#pause').click();await page.waitForTimeout(300);await key('Enter');
+  a.ok(await btn('U').isVisible());a.equal(await txt('#length'),'0 / 3 列');
+  await key('Enter');a.equal(await txt('#length'),'0 / 3 列');
+  const [d]=await Promise.all([page.waitForEvent('download',{timeout:6000}),q('#download').click()]);
+  const saved=fs.readFileSync(await d.path());
+  const inputFile=buffer=>q('#file').setInputFiles({name:'save.json',mimeType:'application/json',buffer});
+  await inputFile(saved);await btn('accept').waitFor();
+  await q('#pause').click();await select('resume');a.ok(await btn('accept').isVisible());
+  await select('play');
+  await page.evaluate(()=>{
+    const read=File.prototype.arrayBuffer;
+    File.prototype.arrayBuffer=function(){
+      File.prototype.arrayBuffer=read;
+      return new Promise(resolve=>{window.release=()=>resolve(read.call(this));});
+    };
+  });
+  await inputFile(saved);await q('[data-mode=loading]').waitFor();
+  await q('#pause').click();await page.evaluate(()=>window.release());await select('resume');
+  a.ok(await btn('U').isVisible());
+  await inputFile(Buffer.from('[]'));await q('#message').filter({hasText:'无法核对'}).waitFor();
+  a.equal(await txt('#title'),'倒影之间');
+  await select('U');await inputFile(saved);await btn('accept').waitFor();await select('accept');
+  a.equal(await txt('#length'),'0 / 3 列');
+  await q('#scan').click();await select('menu');await select('control');await key('Tab');
+  a.match(await btn('scan').innerText(),/开始单键/);a.ok(await q('#scanLine').isHidden());
+  await select('menu');await select('play');
+  const second=await context.newPage();await second.goto(url);
+  await second.locator('[data-action=D]').click();
+  await q('#memory').filter({hasText:'停止写入'}).waitFor();
+  await select('U');await second.reload();a.match(await second.locator('#flights').innerText(),/红鸥 4 层/);
+  await second.close();
+  console.log('PASS file pause, cancelled read, invalid archive, actual multi-window conflict and scan/manual transition');
+  a.deepEqual(fs.readFileSync(input),original);
+  console.log('PASS offline real-time Space scan, key repeat, first full stamp and pause');
+}).catch(e=>{console.error(e);process.exitCode=1;});

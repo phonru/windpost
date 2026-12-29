@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-dk/mw137ME/3a0JIoTuFPs193ZCZrVW5Yr75pR/vPIs=' 'sha256-/FNuy82L/OmS5pwfmSJl3xFM446QqpsNvwQGiNfuFe0=' 'sha256-zjmu4KudFG2utYd1WxAUDicq4GCPGk7aT8+c4tbqKHg=' 'sha256-IJHMcmMpA4xZ9oMVTBQkmHDGPOgZk7aVY76hNma5AUg=' 'sha256-JsiWo39cDRL3uBCLENl6IfGMYalk41vXIjHS9vmN2Y8=' 'sha256-3TuYgOkxTz4z111t0zohJEfjoaHq3HwpfZ7q5wnVnmk='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>双鸥来信 · 两片天空，一阵风</title>
+<style>
+*{box-sizing:border-box}
+:root{--night:#14384d;--ink:#173b4c;--muted:#536b74;--red:#ac452b;--blue:#195594;--paper:#fffdf6;--line:#ccd9d8;--sun:#ffce6d}
+body{margin:0;background:#f3f1e7;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}
+p,b,span,strong,button,h1,h2,h3,li{overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:620;cursor:pointer}
+button:hover{border-color:#437784;background:#e9f4f3}
+button:active{box-shadow:inset 0 2px 3px #19324323}
+:focus-visible{outline:3px solid #0076b7;outline-offset:3px}
+header :focus-visible,#scanLine :focus-visible{outline-color:#ffce6d}
+[hidden]{display:none!important}
+.wrap{width:min(94%,1390px);margin-inline:auto}
+.row{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+.row>*{min-width:0}
+.ends{justify-content:space-between}
+header{padding:14px 0;background:var(--night);color:white}
+.brand{gap:13px}
+.brand strong{display:block;font-size:25px;font-weight:800;letter-spacing:.14em;line-height:1.3}
+.brand span{font-size:12px;letter-spacing:.16em;color:#b6dce1}
+nav button{border-color:#5a7b8a;background:transparent;font-size:15px}
+nav button:hover{background:#214c63;border-color:#9ccbd3}
+#scan{color:var(--night);background:#ffdb86;border-color:#ffdb86}
+#scan:hover{background:#ffca6d}
+#scan[aria-pressed=true]{background:#c1e8db}
+.heading{margin:19px 0 15px}
+#chapter{font-size:14px;color:#295269;background:#dce9e6;border-radius:6px;padding:4px 10px;font-weight:650}
+h1{font-size:clamp(23px,2vw,30px);letter-spacing:.045em}
+.scores{color:#42646e;font-weight:550;font-size:14px}
+#full{border-left:1px solid #a9bdbd;padding-left:12px;color:#8d4b1f}
+.layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(356px,1fr);gap:20px;align-items:start}
+#atlas,.card{background:var(--paper);border-radius:19px;min-width:0;box-shadow:0 3px 14px #21464b09;border:1px solid #c7d7d5}
+#atlas{overflow:hidden}
+#scene svg{display:block;width:100%;height:auto}
+.itinerary{padding:18px 21px}
+.itinerary h2{font-size:18px}
+#length{font-size:14px;color:var(--muted)}
+#flights{display:grid;grid-template-columns:1fr 1fr;margin:11px 0;gap:9px}
+.flight{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:9px;background:#fae7d8;color:#8a321d;font-size:15px}
+.flight:last-child{background:#e1edf6;color:#1c4d7f}
+.flight b{font-size:16px}
+#stamps{gap:8px}
+.seal{display:flex;align-items:center;gap:7px;font-size:14px}
+.seal svg{width:25px;height:25px;flex:none}
+#transcript{border-top:1px dashed #c2ceca;margin-top:15px;padding-top:11px;font-size:14px}
+#transcript summary{cursor:pointer;color:#325867}
+#log{margin:10px 0;padding-left:24px}
+#log li{margin-bottom:5px}
+#controls{min-width:0;scroll-margin:8px}
+.card{position:relative;padding:21px 22px;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(-54deg,#bc4c35 0 14px,#fff7e6 14px 25px,#25658a 25px 39px,#fff7e6 39px 50px)}
+#sectionLabel{color:#8c4529;font-size:14px;font-weight:650;letter-spacing:.07em;margin:4px 0}
+.card h2{font-size:clamp(21px,1.8vw,26px);line-height:1.43}
+#info{font-size:15px;margin-top:9px}
+#info p+p{margin-top:8px}
+#buttons{display:grid;gap:12px;margin:19px 0 4px}
+.choice{display:flex;gap:11px;align-items:center;text-align:left;width:100%;border-radius:12px;min-height:51px;padding:11px 15px;position:relative}
+.choice{scroll-margin:10px}
+#overview{width:min(97vw,1240px);max-width:99vw;max-height:99dvh;padding:10px;border:0;border-radius:16px;color:var(--ink);background:var(--paper)}
+#overview::backdrop{background:#0d2d42d9}
+#overview .row{padding:0 4px 8px}
+#closeMap{padding:6px 10px;background:var(--night);color:white}
+#largeMap svg{width:100%;display:block;max-height:calc(96dvh - 72px);border-radius:9px}
+.choice>span{flex:1;min-width:0}
+.choice strong{display:block;font-weight:680;line-height:1.36;font-size:17px}
+.choice small{display:block;font-size:14px;line-height:1.5;font-weight:450;margin-top:4px}
+.choice .arrow{font-family:system-ui,sans-serif;display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:12px;font-size:26px;line-height:1;background:var(--night);color:#fff}
+.choice.fly{min-height:91px;color:#fff;border:none;padding:14px 16px}
+.choice.fly strong{font-size:20px;letter-spacing:.04em}
+.choice.fly small{font-size:15px}
+.choice.fly .arrow{background:#ffffff28;color:white}
+.choice.up{background:#176661}
+.choice.down{background:#29537d}
+.choice.up:hover{background:#0e514d}
+.choice.down:hover{background:#183e66}
+.choice.primary{background:var(--night);color:white}
+.choice.primary:hover{background:#214d62}
+.choice.scanned{outline:4px solid #d47704;outline-offset:3px;box-shadow:0 0 0 3px #fff4c8}
+.choice.scanned:after{content:"选中";flex:none;background:#ffde76;color:#463112;border:1px solid #9c5807;padding:3px 5px;border-radius:5px;font-size:12px;font-weight:700}
+#message{margin-top:16px;font-size:14px;padding:10px 12px;border-radius:9px;background:#edf1e9;color:#3d5a54}
+#message:empty{display:none}
+#hint{margin:13px 6px;font-size:14px;color:var(--muted)}
+#scanLine{border-radius:11px;padding:10px 14px;background:#163d4c;color:#fff;margin-bottom:10px}
+#scanState{color:#ffda80;margin-right:9px}
+#scanDetail{font-size:14px}
+.postcard{display:flex;align-items:center;gap:14px;background:#f8ead2;padding:13px;border-radius:8px;border:1px dashed #b38a60}
+.postcard svg{width:103px;flex:none}
+.postcard p{font-size:14px}
+footer{padding:12px 0 23px;color:var(--muted);font-size:13px}
+footer button{border:none;background:transparent;padding:7px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1040px){
+  .layout{grid-template-columns:minmax(0,1.8fr) minmax(318px,1fr);gap:12px}
+  .wrap{width:96%}
+  .card,.itinerary{padding:15px}
+  .choice{padding:10px 11px}
+  .flight{gap:4px;font-size:14px}
+  .choice.fly{padding:11px}
+  .choice.scanned .arrow{display:none}
+}
+@media(max-width:800px){
+  .wrap{width:94%}
+  .layout{grid-template-columns:1fr}
+  .heading{margin:12px 0}
+  nav{gap:6px}
+  nav button{padding:8px 11px;font-size:14px}
+  .brand strong{font-size:22px}
+  .brand svg{width:45px}
+  .brand span{display:none}
+  #controls{display:grid;grid-template-columns:minmax(0,1fr)}
+  #hint{font-size:13px;margin:7px 0 0}
+  #buttons{gap:10px}
+  .choice.fly{min-height:72px}
+  .card{padding:17px}
+  .scanning #buttons{gap:13px}
+}
+@media(max-width:600px){
+  header{padding:9px 0}
+  .brand{gap:7px}
+  .brand svg{width:38px;height:32px}
+  .brand strong{font-size:21px}
+  .brand span{display:block;font-size:11px}
+  .brand div{display:flex;gap:9px;align-items:center}
+  header .wrap{gap:8px}
+  nav.row{width:100%;display:grid;grid-template-columns:1fr 1fr .8fr 1.3fr;gap:5px}
+  nav button{padding:8px 0;min-width:0;font-size:13px}
+  .heading,.routeHead{gap:6px}
+  .heading{margin:9px 0}
+  h1{font-size:20px}
+  #chapter{font-size:12px;padding:4px 7px}
+  .scores{font-size:12px;gap:8px}
+  #full{padding-left:8px}
+  #atlas,.card{border-radius:14px}
+  .itinerary{padding:11px}
+  #flights{gap:5px;margin:7px 0}
+  .flight{font-size:13px;padding:7px 9px;line-height:1.4}
+  .flight b{font-size:14px}
+  .itinerary h2{font-size:15px}
+  #length,.seal{font-size:13px}
+  #transcript{margin-top:8px;padding-top:7px;font-size:13px}
+  #sectionLabel{font-size:13px}
+  .card h2{font-size:21px}
+  .choice.fly strong{font-size:18px}
+  .choice.fly small{font-size:14px}
+  #info{font-size:14px;margin-top:6px}
+  #buttons{margin:13px 0 0}
+  .postcard{flex-wrap:wrap}
+  .postcard svg{width:90px}
+  .postcard p{min-width:120px;flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+</style>
+
+
+
+
+
+
+</head>
+<body>
+<header>
+  <div class="wrap row ends">
+    <div class="row brand">
+      <svg viewBox="0 0 60 48" width="58" height="46" aria-hidden="true">
+        <path d="M2 16h15M0 25h20M9 34h13" fill="none" stroke="#86CAD6" stroke-width="3.4" stroke-linecap="round"/>
+        <g transform="rotate(-12 34 24)">
+          <rect x="16" y="9" width="41" height="31" rx="4" fill="#FAE8C4"/>
+          <path d="M17 11L36 25 56 11M17 38 31 23M42 23 56 38" fill="none" stroke="#CA4C32" stroke-width="2.6"/>
+          <circle cx="37" cy="25" r="5" fill="#CA4C32"/>
+        </g>
+      </svg>
+      <div><strong>双鸥来信</strong><span>两片天空，一阵风</span></div>
+    </div>
+    <nav aria-label="飞行工具" class="row">
+      <button id="routes">航线册</button>
+      <button id="rules">怎么玩</button>
+      <button id="pause">暂停</button>
+      <button id="scan" aria-pressed="false">单键轮选</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row ends heading">
+    <div class="row routeHead">
+      <span id="chapter"></span>
+      <h1 id="title"></h1>
+    </div>
+    <div class="row scores">
+      <span id="landed"></span><span id="full"></span>
+    </div>
+  </div>
+  <div class="layout">
+    <section id="atlas" aria-label="双鸥航线">
+      <div id="scene" role="img" aria-label="航线图"></div>
+      <div class="itinerary">
+        <div class="row ends">
+          <h2 id="task">把两只纸鸥送到旗巢</h2>
+          <span id="length"></span>
+        </div>
+        <div id="flights"></div>
+        <div id="stamps" class="row"></div>
+        <details id="transcript">
+          <summary>文字航线与已飞路线</summary>
+          <ol id="log"></ol>
+        </details>
+      </div>
+    </section>
+    <section id="controls" aria-label="操作">
+      <div id="scanLine" hidden>
+        <b id="scanState"></b><span id="scanDetail"></span>
+      </div>
+      <div class="card">
+        <div id="sectionLabel"></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="info"></div>
+        <div id="buttons"></div>
+        <p id="message" role="status"></p>
+      </div>
+      <p id="hint">可点按钮或用 Tab 选中后按回车。单键操作时，先按一次空格启动轮选，再按一次选中。</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap row ends">
+  <span id="memory"></span>
+  <div class="row">
+    <button id="download">下载存档</button><button id="upload">读入存档</button>
+  </div>
+</footer>
+<input type="file" id="file" hidden accept=".json,application/json">
+<dialog id="overview" aria-label="查看整条航线">
+  <div class="row ends"><b>轮选暂停</b><button id="closeMap">返回飞行</button></div>
+  <div id="largeMap"></div>
+</dialog>
+<noscript>请在可运行本地 JavaScript 的现代浏览器里打开。</noscript>
+<script>
+(function(root){
+  'use strict';
+  // Each pair is north sky, south sky. Marks are turn, sky (0/1), height.
+  const routes=[
+    {"title":"灯塔的回信","seal":"初航","letter":"灯塔亮起第一盏灯。海鸟把信纸叠成船，放进了清晨的潮水里。","start":"22","flags":"++","target":"22","marks":[[1,0,1]]},
+    {"title":"倒影之间","seal":"潮纹","letter":"小船经过拱桥。桥下的倒影翻了身，让出一条明亮的水路。","start":"32","flags":"++-","target":"23","marks":[[1,0,2]]},
+    {"title":"白浪高墙","seal":"浪尖","letter":"浪花撞上堤岸，落下时像一场白色的雨。信封的边角只湿了一点。","start":"23","flags":"-+-","target":"14","marks":[[2,0,1]]},
+    {"title":"蓝礁转角","seal":"礁石","letter":"寄居蟹把退潮后的浅水洼当作镜子，理好了它的两根触角。","start":"33","flags":"+-++","target":"34","marks":[[3,1,4]]},
+    {"title":"贝壳合唱","seal":"扇贝","letter":"有人把耳朵贴在空贝壳上。壳里传来的是另一头港湾的钟声。","start":"23","flags":"-+-+","target":"44","marks":[[3,1,3]]},
+    {"title":"海岸末班船","seal":"船票","letter":"船长给两只纸鸥留了最靠窗的位置。下一程，去山里送信。","start":"33","flags":"+--+-","target":"34","marks":[[3,1,3]]},
+    {"title":"山口借风","seal":"松针","letter":"山口挂满松针。每片针叶都替路过的云梳去一小滴水。","start":"22","flags":"-++-+","target":"32","marks":[[4,0,4]]},
+    {"title":"杉林小站","seal":"树轮","letter":"护林人收到了春天的第一张明信片。背面印着一圈新鲜的年轮。","start":"32","flags":"+++-++","target":"42","marks":[[1,1,3],[3,0,4]]},
+    {"title":"穿过薄雾","seal":"雾珠","letter":"雾散开时，屋瓦上的水珠滚进了同一只茶杯。","start":"22","flags":"-+++-+","target":"13","marks":[[2,0,2],[4,1,4]]},
+    {"title":"溪谷石桥","seal":"溪流","letter":"溪水从桥洞里带来几片红叶，一片一片顺着石阶排开。","start":"23","flags":"+-++--","target":"33","marks":[[3,1,4],[5,0,4]]},
+    {"title":"云顶邮筒","seal":"山雀","letter":"山雀挑了最高的木桩歇脚。它正在等一张画着海的邮票。","start":"22","flags":"-++--++","target":"24","marks":[[2,1,2],[5,0,1]]},
+    {"title":"雪线以南","seal":"雪松","letter":"雪线边的风停了。远处的城镇已经点亮窗灯，像一盘刚烤好的饼干。","start":"32","flags":"+-+--++","target":"33","marks":[[2,0,3],[5,1,3]]},
+    {"title":"暮色第一星","seal":"星砂","letter":"一粒微光落在信封的折痕中，陪着纸鸥飞过紫色的屋脊。","start":"33","flags":"-++-+--","target":"12","marks":[[2,0,1],[5,1,1]]},
+    {"title":"沿月牙转弯","seal":"弯月","letter":"弯月在云间轻轻划了一桨。夜色向两边漾开。","start":"23","flags":"--++-++","target":"31","marks":[[3,1,1],[5,0,4]]},
+    {"title":"流星的地址","seal":"流星","letter":"这封信没有门牌。收件人说，循着最亮的尾迹就能找到它。","start":"33","flags":"+++---++","target":"22","marks":[[4,0,2],[7,1,3]]},
+    {"title":"天河摆渡","seal":"银河","letter":"星光聚成一条浅河。摆渡人收走一声晚安，当作船钱。","start":"32","flags":"-+---+-+","target":"43","marks":[[2,1,1],[6,0,4]]},
+    {"title":"长夜尽头","seal":"极光","letter":"北方的天空抖开一条绿丝带。纸鸥把它系在最后一只信封上。","start":"33","flags":"+-+++-+-","target":"24","marks":[[3,0,4],[6,1,3]]},
+    {"title":"寄回黎明","seal":"朝霞","letter":"最后一封信寄给清晨的灯塔。它打开门，迎来两只带着星光的老朋友。","start":"23","flags":"---+++--","target":"32","marks":[[4,0,3],[7,1,3]]}
+  ];
+  const chapters=['海港来风','翻越杉岭','星河夜航'];
+  const api={routes,chapters};
+  if(typeof module==='object'&&module.exports)module.exports=api;else root.WindRoutes=api;
+})(globalThis);
+
+</script>
+<script>
+(function(root){
+  'use strict';
+  const {routes,chapters}=root.WindRoutes||require('./routes.js');
+  function check(ok,why){if(!ok)throw Error(why);}
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<routes.length;
+  const isPath=(path,n)=>typeof path==='string'&&path.length<=n&&/^[UD]*$/.test(path);
+  function step(route,pair,index,direction){
+    check((direction==='U'||direction==='D')&&Number.isInteger(index)&&index>=0&&index<route.flags.length,'无效航段或风向');
+    const amount=direction==='U'?-1:1;
+    const fly=(h,a)=>Math.max(1,Math.min(4,Number(h)+a));
+    return String(fly(pair[0],amount))+String(fly(pair[1],route.flags[index]==='+'?amount:-amount));
+  }
+  function follow(route,path){
+    check(isPath(path,route.flags.length),'路线无效或长于航程');
+    const trace=[route.start];
+    for(let j=0;j<path.length;j++)trace.push(step(route,trace[j],j,path[j]));
+    const stamps=route.marks.map(([t,k,y])=>t>path.length?'ahead':Number(trace[t][k])===y?'hit':'miss');
+    const hits=stamps.filter(v=>v==='hit').length;
+    const pair=trace.at(-1),ended=path.length===route.flags.length;
+    const landed=ended&&pair===route.target;
+    return {trace,pair,stamps,hits,ended,landed,full:landed&&hits===stamps.length};
+  }
+  const solutions=new Map();
+  function goals(index,full){
+    check(valid(index),'未知航线');
+    if(!solutions.has(index)){
+      const route=routes[index],normal=[],complete=[];
+      function visit(path){
+        if(path.length<route.flags.length){visit(path+'U');visit(path+'D');return;}
+        const end=follow(route,path);
+        if(end.landed)normal.push(path);
+        if(end.full)complete.push(path);
+      }
+      visit('');
+      solutions.set(index,{normal,complete});
+    }
+    const entries=solutions.get(index);
+    return (full?entries.complete:entries.normal).slice();
+  }
+  function hint(index,path,full=false){
+    check(valid(index)&&isPath(path,routes[index].flags.length),'未知的求助位置');
+    const options=goals(index,full);
+    check(options.length,'没有符合要求的航线');
+    for(let used=path.length;used>=0;used--){
+      const keep=path.slice(0,used);
+      const found=options.filter(s=>s.startsWith(keep));
+      if(found.length){
+        const directions=['U','D'].filter(d=>found.some(s=>s[used]===d));
+        return {undo:path.length-used,choices:directions,count:found.length};
+      }
+    }
+    throw Error('无法计算建议');
+  }
+  function preview(route,path,direction){
+    const before=follow(route,path);
+    check(!before.ended,'已到最后一列');
+    const next=follow(route,path+direction);
+    const stamps=next.hits-before.hits;
+    return {pair:next.pair,stamps,landed:next.landed,ended:next.ended,edge:[0,1].map(i=>before.pair[i]===next.pair[i])};
+  }
+  function fresh(){
+    return {version:'windpost/1',index:0,paths:routes.map(()=>''),best:routes.map(()=>''),delay:1800,guard:230};
+  }
+  const delays=[900,1300,1800,2500,3500,5000],guards=[0,230,450,750];
+  const fields=['version','index','paths','best','delay','guard'];
+  function validate(s){
+    check(s&&typeof s==='object'&&!Array.isArray(s)&&Object.keys(s).length===fields.length&&fields.every(k=>Object.hasOwn(s,k))&&
+      s.version==='windpost/1'&&valid(s.index),'存档版本或航线编号不符');
+    check(delays.includes(s.delay)&&guards.includes(s.guard),'存档轮选设置错误');
+    for(const k of ['paths','best'])check(Array.isArray(s[k])&&s[k].length===routes.length,'航线数量不符');
+    routes.forEach((route,i)=>{
+      const path=s.paths[i],best=s.best[i];
+      check(isPath(path,route.flags.length)&&isPath(best,route.flags.length),'第 '+(i+1)+' 关存在未知操作');
+      const result=follow(route,path),record=follow(route,best);
+      check(!best||record.landed,'第 '+(i+1)+' 关的到巢记录无效');
+      check(!result.landed||record.landed&&result.hits<=record.hits,'第 '+(i+1)+' 关的成绩与路线不符');
+    });
+    return {version:s.version,index:s.index,paths:s.paths.slice(),best:s.best.slice(),delay:s.delay,guard:s.guard};
+  }
+  function load(text){
+    check(typeof text==='string'&&text.length>0&&text.length<=16384,'存档为空或过大');
+    let s;
+    try{s=JSON.parse(text);}catch{throw Error('无法读取 JSON 存档');}
+    return validate(s);
+  }
+  const save=s=>JSON.stringify(validate(s));
+  function state(s){
+    const index=s.index,route=routes[index],path=s.paths[index];
+    const record=follow(route,s.best[index]);
+    return {index,route,path,record,...follow(route,path)};
+  }
+  function status(s){
+    const list=routes.map((r,i)=>follow(r,s.best[i]));
+    return {list,landed:list.filter(r=>r.landed).length,full:list.filter(r=>r.full).length};
+  }
+  function choose(s,index){check(valid(index),'未知航线');return {...s,index};}
+  function change(s,action){
+    const {index,route,path,record,ended}=state(s);
+    let value;
+    if(action==='undo')value=path.slice(0,-1);
+    else if(action==='restart')value='';
+    else{
+      check(action==='U'||action==='D','未知操作');
+      if(ended)return s;
+      value=path+action;
+    }
+    if(path===value)return s;
+    const result=follow(route,value),next={...s,paths:s.paths.slice(),best:s.best.slice()};
+    next.paths[index]=value;
+    if(result.landed&&(!record.landed||result.hits>record.hits))next.best[index]=value;
+    return next;
+  }
+  const api={routes,chapters,delays,guards,step,follow,goals,hint,preview,fresh,validate,load,save,state,status,choose,change};
+  if(typeof module==='object'&&module.exports)module.exports=api;else root.WindPost=api;
+})(globalThis);
+
+</script>
+<script>
+(function(root){
+  'use strict';
+  const W=root.WindPost||require('./core.js');
+  const key='windpost.local.v1';
+  class Vault{
+    constructor(getStore){
+      this.getStore=getStore;this.observed=null;this.issue='';this.started=false;
+    }
+    start(){
+      if(this.started)throw Error('已载入进度');
+      this.started=true;
+      try{
+        const content=this.getStore().getItem(key);
+        if(content===null)return W.fresh();
+        const game=W.load(content);this.observed=content;return game;
+      }catch{
+        this.issue='无法读取本机记录，未覆盖旧进度。本页仍可玩，请下载存档。';
+        return W.fresh();
+      }
+    }
+    compare(){
+      if(!this.started||this.issue)return false;
+      try{
+        if(this.getStore().getItem(key)===this.observed)return true;
+        this.issue='本机记录变了，此窗口已停止写入。需要保留这一版请下载存档。';
+      }catch{
+        this.issue='无法核对本机记录，本页不会覆盖，请下载存档。';
+      }
+      return false;
+    }
+    commit(game){
+      if(!this.compare())return false;
+      const text=W.save(game);
+      if(text===this.observed)return true;
+      try{
+        this.getStore().setItem(key,text);this.observed=text;
+        return this.compare();
+      }catch{
+        this.issue='浏览器未能保存进度，请在离开前下载存档。';
+        return false;
+      }
+    }
+    get message(){return this.issue||'进度保存在当前浏览器。';}
+  }
+  const api={Vault,key};
+  if(typeof module==='object'&&module.exports)module.exports=api;else root.WindProgress=api;
+})(globalThis);
+
+</script>
+<script>
+(function(root){
+  'use strict';
+  // This machine does not own timers. It only advances the highlight on a
+  // clock tick, never a flight. A transition gets one complete dwell period.
+  class Scan{
+    constructor(delay=1800,guard=230){
+      this.setSpeed(delay,guard);
+      this.active=false;this.paused=false;this.held=null;
+      this.items=[];this.index=0;this.due=Infinity;this.blocked=-Infinity;
+    }
+    setSpeed(delay,guard){
+      if(!Number.isFinite(delay)||delay<500||!Number.isFinite(guard)||guard<0||guard>=delay)
+        throw Error('轮选或防连按时间不合适');
+      this.delay=delay;this.guard=guard;
+    }
+    get item(){return this.items[this.index]??null;}
+    reset(items,time){
+      if(!Array.isArray(items)||items.length>5||new Set(items).size!==items.length)
+        throw Error('轮选项重复或太多');
+      this.items=items.slice();this.index=0;this.rearm(time);
+    }
+    rearm(time){
+      this.due=this.active&&!this.paused&&this.held===null&&this.items.length>1?Math.max(time,this.blocked)+this.delay:Infinity;
+    }
+    enable(time){
+      this.active=true;this.paused=false;this.index=0;this.rearm(time);
+    }
+    disable(){
+      this.active=false;this.paused=false;this.index=0;this.due=Infinity;
+    }
+    pause(){
+      this.paused=true;this.due=Infinity;
+    }
+    blur(){
+      if(this.active)this.pause();
+      this.held=null;
+    }
+    resume(time){
+      this.paused=false;this.rearm(time);
+    }
+    tick(time){
+      if(!this.active||this.paused||this.held!==null||time<this.due||this.items.length<2)return false;
+      this.index=(this.index+1)%this.items.length;this.rearm(time);return true;
+    }
+    down(key,time,repeat=false){
+      if(!key||repeat||this.held!==null||time<this.blocked)return null;
+      this.held=key;this.due=Infinity;
+      if(this.paused){this.resume(time);return {kind:'resume'};}
+      if(!this.active){this.enable(time);return {kind:'enable'};}
+      return this.item===null?null:{kind:'select',item:this.item};
+    }
+    up(key,time){
+      if(this.held!==key)return false;
+      this.held=null;this.blocked=time+this.guard;this.rearm(time);return true;
+    }
+  }
+  if(typeof module==='object'&&module.exports)module.exports=Scan;else root.WindScan=Scan;
+})(globalThis);
+
+</script>
+<script>
+(function(root){
+  'use strict';
+  const themes=[
+    {sky:['#B9E2EA','#FFF1CC','#FFBC88'],mist:'#FFF8E2',sun:'#FFF3AF',far:'#79B7BA',near:'#438B97',dark:'#224F62',bright:'#C1E6DA'},
+    {sky:['#ABCEDB','#E5EAC2','#FFD899'],mist:'#FDFBE6',sun:'#FFFAD0',far:'#7AADA4',near:'#477966',dark:'#295452',bright:'#A1CE94'},
+    {sky:['#354575','#697999','#E9A2A0'],mist:'#EEE6FE',sun:'#FFF5D0',far:'#876DA1',near:'#544478',dark:'#32335A',bright:'#BAA5D9'}
+  ];
+  const ink='#173D50',bird=['#B84226','#164F8A'],off='#FFFBEF';
+  const path=(d,fill,more='')=>'<path d="'+d+'" fill="'+fill+'" '+more+'/>';
+  const circle=(x,y,r,fill,more='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+more+'/>';
+  const rect=(x,y,w,h,fill,r=0,more='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+more+'/>';
+  const label=(x,y,t,color,size,weight=750)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="middle" dominant-baseline="central">'+t+'</text>';
+  const group=(x,y,scale,body,more='')=>'<g transform="translate('+x+' '+y+') scale('+scale+')" '+more+'>'+body+'</g>';
+  function gull(index){
+    const c=index?['#1D4F96','#497BCB','#A3D8F0','#F2FBFF']:['#A63822','#EB6442','#FFAB7F','#FFF3DA'];
+    const outline='M-35 -5 -16 -5 -32 -28 2 -12 14 1 21 -10 28 -10 39 -2 24 0 14 14 -12 16 -29 10 -22 5Z';
+    return path(outline,'#1E38504A','transform="translate(1 4)" stroke="#1E38504A" stroke-width="5" stroke-linejoin="round"')+
+      path(outline,c[1],'stroke="#FFFDF5" stroke-width="6" stroke-linejoin="round"')+
+      path('M-35 -5 -9 4 -22 5Z',c[0])+path('M-32 -28 2 -12 14 1 -13 0Z',c[2])+
+      path('M-32 -28 14 1 -12 -1Z',c[1])+path('M-29 10 14 1 -12 16Z',c[0])+
+      path('M-12 16 14 1 24 0 14 14Z',c[2])+path('M-17 -1 -5 -21 14 1 -9 9Z',c[3])+
+      path('M-5 -21 -9 9 -17 -1Z',c[2])+path('M14 1 21 -10 28 -10 24 0Z',c[1])+
+      path('M28 -10 39 -2 24 0Z','#F1AC35')+circle(24,-6,1.75,ink);
+  }
+  function nest(index){
+    const dark=bird[index];
+    return circle(0,0,21,off,'stroke="'+dark+'" stroke-width="2.5"')+
+      path('M-15 0Q-13 15 0 15Q13 15 15 0Z','#A8653C')+
+      path('M-16 0Q-5 5 14 7M14 -2Q5 5 -11 9M-10 10Q0 11 8 12','none','stroke="#FFC87F" stroke-width="3.5" stroke-linecap="round"')+
+      path('M-6 0V-15H9L5 -11 9 -7H-4V0Z',dark);
+  }
+  function seal(style){
+    let edge='';
+    for(let i=0;i<12;i++){
+      const t=i*Math.PI/6;edge+=circle(13*Math.cos(t),13*Math.sin(t),4,'#B96723');
+    }
+    return group(0,0,1,edge+circle(0,0,15,'#FFCE63','stroke="#FFF6DA" stroke-width="2"')+
+      (style==='hit'?path('M-8 -1 -2 6 9 -7','none','stroke="#584018" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'):
+      path('M0 -10 3 -3 10 -3 5 2 7 9 0 5 -7 9 -5 2 -10 -3 -3 -3Z','#92461A')),
+      style==='miss'?'opacity=".55"':'');
+  }
+  function sky(w,theme,chapter){
+    const c=theme;
+    let s='<defs><linearGradient id="day" x1="0" x2="0" y1="0" y2="1">'+
+      '<stop stop-color="'+c.sky[0]+'"/><stop offset=".65" stop-color="'+c.sky[1]+'"/><stop offset="1" stop-color="'+c.sky[2]+'"/></linearGradient></defs>'+
+      rect(0,0,w,558,'url(#day)');
+    const sx=w*.78;
+    s+=circle(sx,296,70,c.sun,'opacity=".16"')+circle(sx,296,52,c.sun,'opacity=".22"')+
+      circle(sx,296,37,c.sun);
+    if(chapter===2){
+      s+=circle(sx-12,281,34,'#7580A0');
+      for(let i=0;i<65;i++){
+        let x=(73*i+47)%w,y=(i*i*37+19)%387;
+        s+=i%8===0?group(x,y,.8,path('M0 -6 1 -1 5 0 1 1 0 6 -1 1 -5 0 -1 -1Z',c.sun)):circle(x,y,.8+i%2*.6,c.sun);
+      }
+    }
+    function cloud(x,y,scale){
+      return group(x,y,scale,path('M-88 0Q-84 -12 -57 -11Q-53 -27 -33 -23Q-22 -55 5 -45Q22 -43 29 -27Q48 -35 58 -14Q83 -14 91 0Z',c.mist)+
+        rect(-52,7,102,4,c.mist,2)+rect(59,7,15,4,c.mist,2),'opacity="'+(chapter===2?.17:.65)+'"');
+    }
+    s+=cloud(w*.17,142,.75)+cloud(w*.53,90,.43)+cloud(w*.97,222,1.12)+cloud(w*.49,297,.54)+cloud(w*.04,371,.85)+cloud(w*.54,428,.95);
+    for(let j=0;j<4;j++){
+      s+=group(w*.24+26*j,280+Math.sin(j*2)*10,.65+j%2*.25,path('M-10 -3Q-4 -5 0 2Q4 -5 10 -3','none','stroke="'+(chapter===2?off:c.dark)+'" stroke-width="2" stroke-linecap="round"'));
+    }
+    return s;
+  }
+  function landscape(w,c,chapter){
+    let s='';
+    if(chapter===0){
+      s+=group(0,0,1,path('M0 456 Q84 414 151 453T369 463T597 456T870 445L950 450V505H0Z',c.far),'opacity=".65"');
+      s+=rect(0,481,w,77,c.near);
+      for(let i=0;i<54;i++){
+        const x=(i*139+33)%w,y=490+(i*17)%65;
+        s+=rect(x,y,12+(i*59)%44,2+i%2,i%3?c.bright:c.dark,1,'opacity=".48"');
+      }
+      s+=group(w*.17,501,.76,path('M-45 0H48L31 16H-30Z',c.dark)+
+        path('M-3 -5V-62L-40 -5Z',off)+path('M2 -54V-5H31Z','#FFCF8B')+
+        path('M2 -62V-74H20Z','#D85235')+rect(-3,-73,4,74,c.dark));
+      s+=group(w*.80,522,.85,path('M-14 0 -9 -53H9L14 0Z',off)+
+        path('M-12 -15H12L11 -29H-11Z M-9 -45H9V-53H-9Z','#D65437')+
+        rect(-13,-55,26,5,c.dark)+rect(-8,-71,16,16,c.dark)+rect(-5,-68,10,11,'#FFD269')+
+        path('M-12 -71 0 -84 12 -71Z','#C54F33')+rect(-3,-11,6,11,c.dark));
+      s+=path('M'+w*.61+' 558Q'+w*.78+' 477 '+w*.9+' 524L'+w+' 501V558Z',c.dark);
+    }else{
+      const peak=(x,y,scale)=>group(x,y,scale,path('M-190 144 -98 78 -70 87 0 0 79 80 111 60 188 145Z',c.far)+
+        path('M0 0 80 80 111 60 188 145 13 145Z',c.near)+
+        path('M-39 48 0 0 43 44 15 33 4 44 -12 34Z',c.mist));
+      for(let i=0;i<6;i++)s+=peak(w*(i-.08)/4,399+Math.round(39*Math.abs(Math.sin(i*2))),1.1);
+      s+=rect(0,514,w,44,c.near);
+      for(let i=0;i<w+30;i+=13){
+        const h=18+Math.abs(Math.sin(i*31))*38;
+        s+=group(i,548+(i%9),h/50,path('M0 -57 -12 -36 -6 -36 -18 -17 -10 -17 -24 0H24L9 -17H17L6 -36H11Z',c.dark));
+      }
+      s+=rect(0,547,w,11,c.dark);
+      for(let i=0;i<3;i++){
+        s+=group(w*.28+36*i,536,i===1?.89:.66,rect(-17,-20,34,24,c.mist)+
+          path('M-22 -18 0 -39 22 -18Z','#BD5640')+rect(-10,-14,9,10,'#FFBD55')+rect(6,-12,7,16,c.near));
+      }
+    }
+    return s;
+  }
+  function scene(data,compact=false){
+    const {route:r,index,path:history,trace,stamps}=data;
+    const n=r.flags.length,chapter=Math.floor(index/6),the=themes[chapter];
+    const w=compact?500:914,x0=compact?77:107,end=w-(compact?48:89);
+    const step=(end-x0)/n,at=k=>x0+step*k,level=(k,h)=>106+k*209+(h-1)*43;
+    const now=history.length;
+    let content=sky(w,the,chapter)+landscape(w,the,chapter);
+    for(let k=0;k<2;k++){
+      const top=level(k,1)-22;
+      content+=rect(9,top-4,w-18,180,'#FFFEF7',19,'fill-opacity="'+(chapter===2?.70:.57)+'" stroke="#FFFDEF" stroke-width="1.3"');
+      const x=compact?26:40;
+      for(let h=1;h<=4;h++){
+        const y=level(k,h);
+        content+=path('M'+(x0-13)+' '+y+'H'+(end+19),'none','stroke="#476B75" opacity=".32" stroke-dasharray="4 6" stroke-width="1.4"');
+        if(+data.pair[k]===h)content+=circle(x,y,14,bird[k]);
+        content+=label(x,y,h,+data.pair[k]===h?'white':ink,19);
+      }
+      const name=k?'蓝鸥':'红鸥';
+      content+=rect(12,top-32,66,26,bird[k],12)+label(45,top-19,name,'white',17);
+      for(let i=0;i<=n;i++)for(let h=1;h<=4;h++){
+        content+=circle(at(i),level(k,h),3,'#668894','opacity=".66"');
+      }
+    }
+    for(let j=1;j<=n;j++){
+      const x=at(j),active=j===now+1;
+      const fg=active?'#FFFDF6':ink,bg=active?ink:'#F9FFF8';
+      if(active){
+        for(let k=0;k<2;k++){
+          const y=level(k,1)-20;
+          content+=rect(x-18,y,36,169,'#FFE399',13,'opacity=".54"');
+        }
+      }
+      const width=Math.min(step-5,76);
+      content+=rect(x-width/2,12,width,51,bg,12,'stroke="'+(active?'#FFCC67':off)+'" stroke-width="2"')+
+        label(x,26,j,active?'#FFD374':ink,16)+label(x,48,step<62?(r.flags[j-1]==='+'?'同':'反'):(r.flags[j-1]==='+'?'同向':'反向'),fg,19);
+    }
+    for(let k=0;k<2;k++){
+      const y=j=>level(k,+trace[j][k]),home=level(k,+r.target[k]);
+      if(now){
+        let d='M'+at(0)+' '+y(0);
+        for(let j=1;j<=now;j++)d+='L'+at(j)+' '+y(j);
+        content+=path(d,'none','stroke="white" stroke-width="7" stroke-linejoin="round"')+
+          path(d,'none','stroke="'+bird[k]+'" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"');
+        for(let j=0;j<now;j++)content+=circle(at(j),y(j),5.3,off,'stroke="'+bird[k]+'" stroke-width="2.7"');
+      }
+      if(!data.ended){
+        const dest=new Set();
+        for(const d of ['U','D']){
+          const next=root.WindPost.step(r,data.pair,now,d);
+          const ty=level(k,+next[k]);
+          if(ty===home&&now+1===n||dest.has(ty))continue;
+          dest.add(ty);
+          content+=path('M'+at(now)+' '+y(now)+'L'+at(now+1)+' '+ty,'none',
+            'stroke="'+bird[k]+'" stroke-width="2.3" stroke-dasharray="5 5" opacity=".64"');
+          content+=circle(at(now+1),ty,7,off,'stroke="'+bird[k]+'" stroke-width="2.3"');
+        }
+      }
+      content+=group(at(n),home,compact?.84:1,nest(k));
+    }
+    r.marks.forEach(([turn,which,height],i)=>{
+      if(turn===now&&stamps[i]==='hit')return;
+      content+=group(at(turn),level(which,height),compact?.90:1,seal(stamps[i]));
+    });
+    for(let k=0;k<2;k++){
+      const y=level(k,+data.pair[k]),x=at(now);
+      const atHome=data.ended&&data.pair[k]===r.target[k];
+      const nearStamp=r.marks.some(([t,sky,h])=>t===now&&k===sky&&h===+data.pair[k]);
+      if(atHome){
+        content+=group(x,y-12,compact?.58:.76,gull(k));
+        content+=path('M'+(x-15)+' '+(y+5)+'q15 26 30 0z','#AB6437','stroke="#FFF6D8" stroke-width="2"');
+      }else content+=group(x,y+3,compact?.72:1.06,gull(k));
+      if(nearStamp)content+=group(x-21,y+13,.65,seal('hit'));
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' 558" aria-hidden="true" focusable="false">'+content+'</svg>';
+  }
+  function stamp(index,full){
+    const chapter=Math.floor(index/6),c=themes[chapter];
+    let body=rect(3,3,130,104,off,7,'stroke="#BAA581" stroke-width="2" stroke-dasharray="4 3"')+
+      rect(11,11,114,88,c.sky[0],3)+circle(93,36,16,c.sun)+circle(93,36,21,c.sun,'opacity=".20"');
+    if(chapter===0){
+      body+=rect(11,69,114,30,c.near);
+      body+=path('M11 94Q26 63 60 83T125 72V99H11Z',c.dark);
+      body+=path('M20 83 25 53H35L40 83Z',off)+path('M24 62H36L37 70H23Z','#CF5235')+
+        rect(23,46,14,9,c.dark)+rect(26,48,8,5,c.sun)+path('M22 46 30 38 38 46Z','#BB4324');
+    }else{
+      body+=path('M11 76 37 45 50 63 83 32 125 72V99H11Z',c.near)+
+        path('M59 54 83 32 106 54 86 47 80 54 74 48Z',off)+
+        path('M11 71 32 67 91 82 125 63V99H11Z',c.dark);
+      if(chapter===2)body+=circle(36,29,2.7,c.sun)+circle(22,38,1.5,c.sun)+circle(112,52,2,c.sun);
+    }
+    body+=group(56,36,.72,gull(index%2));
+    if(full)body+=group(107,83,1.13,seal('hit'));
+    return '<svg viewBox="0 0 136 110" aria-hidden="true" focusable="false">'+body+'</svg>';
+  }
+  root.WindArt={scene,gull,seal,stamp};
+})(globalThis);
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const W=WindPost,A=WindArt,$=id=>document.getElementById(id);
+  const put=(id,t)=>{$(id).textContent=t;};
+  const on=(id,fn)=>$(id).addEventListener('click',fn);
+  const el=(tag,t='',cls='')=>{const n=document.createElement(tag);n.textContent=t;n.className=cls;return n;};
+  const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const wind=v=>v==='+'?'同向':'反向';
+  const sky=k=>k?'蓝鸥':'红鸥',dir=k=>k==='U'?'上':'下';
+  const pair=v=>'红鸥 '+v[0]+' 层，蓝鸥 '+v[1]+' 层';
+  const markState={ahead:'待收',hit:'已收',miss:'错过'};
+  const seconds=v=>String(v/1000)+' 秒';
+  const vault=new WindProgress.Vault(()=>window.localStorage);
+  let game=vault.start(),data=W.state(game),book=W.status(game),mode='play',group=0,page=0;
+  let scan=new WindScan(game.delay,game.guard),timer=null,compact=false,importing=null,pending=0,testPress=0;
+  const controls=$('controls'),actions=$('buttons');
+  let choices=[],latest='',textPage=0;
+  function update(next){
+    game=next;data=W.state(game);book=W.status(game);
+    vault.commit(game);put('memory',vault.message);scan.setSpeed(game.delay,game.guard);
+  }
+  function art(){
+    compact=$('scene').clientWidth<610;
+    $('scene').innerHTML=A.scene(data,compact);
+    $('scene').setAttribute('aria-label','双鸥航线。当前 '+pair(data.pair)+'。目标 '+pair(data.route.target)+'。下方有文字说明。');
+  }
+  function renderBoard(){
+    const {route:r,index,path,trace,pair:here,stamps}=data;
+    put('chapter',W.chapters[Math.floor(index/6)]+' · '+String(index+1).padStart(2,'0'));
+    put('title',r.title);put('landed','收到信笺 '+book.landed+' / 18');put('full','全戳纪念章 '+book.full+' / 18');
+    put('length',path.length+' / '+r.flags.length+' 列');
+    put('task',data.landed?'两只纸鸥已到巢':data.ended?'到达末列，还需调整':'送两只纸鸥到旗巢');
+    const group=$('flights');group.replaceChildren();
+    for(let i=0;i<2;i++){
+      const item=el('div','','flight');
+      item.append(el('b',sky(i)+' '+here[i]+' 层'),el('span','旗巢在 '+r.target[i]+' 层'));group.append(item);
+    }
+    const seals=$('stamps');seals.replaceChildren();
+    for(const [i,[t,k,h]] of r.marks.entries()){
+      const n=el('div','','seal');
+      n.innerHTML='<svg viewBox="-19 -19 38 38" aria-hidden="true">'+A.seal(stamps[i])+'</svg>';
+      n.append(el('span','第 '+t+' 列 '+sky(k)+' '+h+' 层 · '+markState[stamps[i]]));seals.append(n);
+    }
+    $('log').replaceChildren(...range(r.flags.length,j=>{
+      const mark=r.marks.find(m=>m[0]===j+1);
+      const note=mark?'，邮戳在'+sky(mark[1])+mark[2]+'层':'';
+      const command=path[j]?'，已选向'+dir(path[j])+'，'+pair(trace[j+1]):j===path.length?'，即将进入':'，未飞';
+      return el('li',wind(r.flags[j])+note+command);
+    }));
+    art();
+  }
+  const add=(id,title,detail='',style='')=>choices.push({id,title,detail,style});
+  const head=(section,title)=>{put('sectionLabel',section);put('heading',title);};
+  const say=t=>$('info').append(el('p',t));
+  const back=()=>add('play','返回航线');
+  function card(){
+    const card=el('div','','postcard');
+    card.innerHTML=A.stamp(data.index,data.record.full);
+    card.append(el('p',data.route.letter));$('info').append(card);
+  }
+  function preview(direction){
+    const v=W.preview(data.route,data.path,direction);
+    const desc=range(2,i=>sky(i)+' '+v.pair[i]+' 层'+(v.edge[i]?'停边':'')).join(' · ');
+    return desc+(v.stamps?' · 得戳':'');
+  }
+  function flight(){
+    const {route:r,index,path,landed,ended,full,hits}=data;
+    if(!ended){
+      const t=path.length;
+      head('第 '+(t+1)+' 列 · '+wind(r.flags[t]),r.flags[t]==='+'?'两只一起升降':'蓝鸥往相反方向飞');
+      say(r.flags[t]==='+'?'红鸥和蓝鸥都跟着风走。':'红鸥顺风，蓝鸥反向。');
+      if(!path.length&&index<3)say('1 层最高，4 层最低。到边就原层前进。星形邮戳可以选收。');
+      const incoming=r.marks.find(m=>m[0]===t+1);
+      if(incoming)say('这一列的邮戳在'+sky(incoming[1])+incoming[2]+'层。');
+      add('U','向上吹',preview('U'),'fly up');
+      add('D','向下吹',preview('D'),'fly down');
+      if(path.length)add('undo','撤回上一步');
+      add('menu','航行菜单','提示、暂停、重飞与选关');
+      return;
+    }
+    if(landed){
+      head('第 '+(index+1)+' 封信 · '+r.seal,full?'邮戳收齐，来信抵达':'两只都到巢了');
+      card();
+      say('本次收集 '+hits+' / '+r.marks.length+' 枚途中邮戳。'+(data.record.full?'已收藏全戳纪念章。':'还可以重飞收齐邮戳。'));
+      if(index<17)add('next','下一条航线',W.routes[index+1].title,'primary');
+      else add('album','打开航线册','收到了 '+book.landed+' 封信','primary');
+      add('undo','撤回上一步','已收藏的信笺会保留');
+      add('restart','重飞本关');
+    }else{
+      head('末列 · 还需调整','纸鸥落在哪里了？');
+      for(let k=0;k<2;k++)say(sky(k)+'落在 '+data.pair[k]+' 层，'+
+        (data.pair[k]===r.target[k]?'已经到巢。':'巢在 '+r.target[k]+' 层。'));
+      add('undo','撤回上一步','','primary');
+      add('advice','看看提示');
+      add('restart','重飞本关');
+    }
+    add('menu','航行菜单');
+  }
+  function hint(full){
+    const value=W.hint(data.index,data.path,full);
+    head(full?'收齐所有邮戳并到巢':'两只都到巢',value.undo?'先往回飞':value.choices.length?'下一步可以这样选':'已完成这个目标');
+    if(value.undo){
+      say('当前走法已经无法达成这个目标。至少需要撤回 '+value.undo+' 步，回到第 '+(data.path.length-value.undo+1)+' 列前。');
+      say('这里只给建议，不会自动撤回。');
+    }else if(value.choices.length){
+      say(value.choices.length===2?'往上和往下都还有机会，看看后面的风牌。':
+        '第 '+(data.path.length+1)+' 列选「向'+dir(value.choices[0])+'吹」。'+preview(value.choices[0])+'。');
+      say('从这里共有 '+value.count+' 种达成目标的走法。');
+    }else say('这条航线的目标已经达成。');
+    back();if(value.undo)add('undo','只撤回一步');add('advice','换个目标');
+  }
+  function menu(){
+    const r=data.route;
+    switch(mode){
+      case 'play':flight();break;
+      case 'menu':
+        head('航行菜单',r.title);back();add('advice','按需提示');add('pause','暂停轮选与航行');add('more','航线和存档');add('control','玩法与轮选设置');break;
+      case 'more':
+        head('管理航程','航线和存档');add('menu','返回菜单');add('album','航线册','换关不会清除当前路线');
+        add('restart','重飞本关');add('download','下载存档');if(data.record.landed)add('letter','重读来信');break;
+      case 'control':
+        head('操作设置','玩法与轮选');add('menu','返回菜单');add('rules','怎么玩');
+        add('settings','轮选速度与防连按');add('test','试按区','不操作纸鸥');add('scan',scan.active?'改为手动操作':'开始单键轮选');break;
+      case 'rules':
+        head('航行指南','一阵风，两片天空');
+        say('每次吹风向右前进一列。上方的红鸥跟随你选的方向，下方的蓝鸥遇「同」照做，遇「反」反着飞。');
+        say('1 层最高，4 层最低。遇边留在原层，仍然前进一步。末列两只都落在各自旗巢，就能收到一封信。');
+        say('途中经过星形邮戳就能收集。一次收齐再到巢，可得该关纪念章。可选收，无须抢时间。');
+        back();add('overview','停下来看全图');add('how','单键操作说明');add('text','查看文字航线');break;
+      case 'text':{
+        const time=textPage+1,lines=$('log').children;
+        head('文字航线 · '+time+' / '+lines.length,r.title);
+        say('当前 '+pair(data.pair)+'。目标 '+pair(r.target)+'。');
+        add('textNext','第 '+time+' 列 · 看下一列',lines[textPage].textContent,'primary');
+        add('textPrior','看上一列');back();add('rules','返回玩法');break;
+      }
+      case 'how':
+        head('单键轮选','短按一次，选择一项');
+        say('首次按空格或回车启动。等橙框移到想要的选项，短按一次选中。错过可以等下一轮，游戏不会替你走。');
+        say('按住不重复执行，松开后才重新计时。切换窗口会暂停轮选，回来先按一次恢复。需要使用 Tab 或系统扫描时可改为手动。');
+        back();add('control','玩法与轮选设置');break;
+      case 'settings':
+        head('单键设置','选择适合的节奏');
+        say('每次切换后都会留出完整一段时间。误触过滤从上次松键后开始。');
+        add('control','返回设置');add('speed','变更轮选间隔',seconds(game.delay)+' 一项，下一档 '+seconds(nextValue(W.delays,game.delay)));
+        add('guard','变更防连按',game.guard+' 毫秒，下一档 '+nextValue(W.guards,game.guard)+' 毫秒');
+        add('test','试按区');back();break;
+      case 'test':
+        head('只试按，不记进度','确认按压节奏');
+        say('成功接收 '+testPress+' 次试按。每次选中「试按」应只增加一次。');
+        add('press','试按一次','当前计数 '+testPress,'primary');add('settings','轮选设置');back();break;
+      case 'advice':
+        head('按需求助','你想怎样到巢？');back();add('tip','只求到巢');add('perfect','想收齐邮戳');add('overview','停下来看全图');add('text','查看文字航线');break;
+      case 'tip':case 'perfect':hint(mode==='perfect');break;
+      case 'restart':
+        head('重新出发','要重飞这一关吗？');say('当前走法会清空。已收集的信笺和纪念章会保留。');
+        add('play','取消，保持原路线');add('confirmRestart','从头重飞');break;
+      case 'album':
+        head('所有航线均可直接进入','航线册');back();
+        W.chapters.forEach((title,k)=>add('chapter'+k,title,'第 '+(6*k+1)+'–'+(6*k+6)+' 关 · '+book.list.slice(6*k,6*k+6).filter(q=>q.landed).length+' 封信'));break;
+      case 'chapter':
+        head('航线册 · '+(page+1)+' / 2',W.chapters[group]);
+        for(let i=group*6+page*3;i<group*6+page*3+3;i++){
+          const result=book.list[i];
+          add('route'+i,(i+1)+'　'+W.routes[i].title,(result.full?'全戳纪念章':result.landed?'已收信':'尚未到巢')+
+            (game.paths[i]?' · 已飞 '+game.paths[i].length+' 列':''));
+        }
+        add('flip',page?'前三关':'后三关');add('album','返回航线册');break;
+      case 'letter':
+        head('收藏的信笺',r.title);card();back();add('album','航线册');break;
+      case 'pause':
+        head('航线已保留','慢慢来，风会等你');
+        say('轮选已暂停。按一次只会恢复，不会向前飞。');add('resume','继续航行','','primary');break;
+      case 'loading':
+        head('本机存档','正在核对文件');add('play','取消读取');break;
+      case 'load':
+        head('本机存档','替换当前进度？');
+        say('文件记录了 '+W.status(importing).landed+' 封信，将打开第 '+(importing.index+1)+' 关。替换前可下载当前进度。');
+        add('play','取消，保留当前进度');add('download','下载当前存档');add('accept','替换进度');break;
+    }
+  }
+  function nextValue(values,current){return values[(values.indexOf(current)+1)%values.length];}
+
+  let prior='play';
+  function syncScan(){
+    clearTimeout(timer);timer=null;
+    const enabled=scan.active,stopped=scan.paused;
+    $('scanLine').hidden=!enabled;
+    controls.classList.toggle('scanning',enabled);
+    $('scan').setAttribute('aria-pressed',String(enabled));put('scan',enabled?'改为手动':'单键轮选');
+    const switchLabel=actions.querySelector('[data-action=scan] strong');
+    if(switchLabel)switchLabel.textContent=enabled?'改为手动操作':'开始单键轮选';
+    put('pause',stopped?'继续':'暂停');
+    put('scanState',stopped?'已暂停':'单键轮选');
+    put('scanDetail',stopped?'按一次恢复':seconds(game.delay)+' 一项 · 空格或回车选中');
+    let focus;
+    for(const b of actions.children){
+      const active=enabled&&!stopped&&scan.item===b.dataset.action;
+      b.classList.toggle('scanned',active);
+      if(active){b.setAttribute('aria-current','true');focus=b;}else b.removeAttribute('aria-current');
+    }
+    if(focus){
+      const r=focus.getBoundingClientRect();
+      if(r.top<7||r.bottom>innerHeight-7)focus.scrollIntoView({block:'nearest'});
+    }
+    if(enabled&&!stopped&&Number.isFinite(scan.due)){
+      timer=setTimeout(()=>{
+        scan.tick(performance.now());syncScan();
+      },Math.max(1,Math.ceil(scan.due-performance.now())));
+    }
+  }
+  function render(focus=false){
+    renderBoard();choices=[];$('info').replaceChildren();menu();
+    const nodes=choices.map(c=>{
+      const b=el('button','','choice '+c.style);b.dataset.action=c.id;b.type='button';
+      if(c.id==='U'||c.id==='D'){
+        const arrow=el('span',c.id==='U'?'↑':'↓','arrow');arrow.setAttribute('aria-hidden','true');b.append(arrow);
+      }
+      const line=el('span');line.append(el('strong',c.title));
+      if(c.detail)line.append(el('small',c.detail));b.append(line);
+      b.addEventListener('click',()=>act(c.id));return b;
+    });
+    actions.replaceChildren(...nodes);actions.dataset.mode=mode;
+    put('message',latest);put('memory',vault.message);
+    put('hint',scan.active?'等橙框移到目标再短按，错过可以等下一轮。按 Tab 改为手动。':
+      '可点按钮或用 Tab 选中后按回车。单键操作时，先按一次空格启动轮选，再按一次选中。');
+    scan.reset(choices.map(c=>c.id),performance.now());syncScan();
+    if(focus){
+      if(scan.active){$('heading').focus({preventScroll:true});}
+      else if(nodes[0])nodes[0].focus({preventScroll:true});
+      const rect=actions.getBoundingClientRect();
+      if(rect.height<innerHeight-12&&(rect.bottom>innerHeight-5||rect.top<5)){
+        if(controls.offsetHeight<innerHeight-15)controls.scrollIntoView({block:'nearest'});
+        else actions.scrollIntoView({block:'nearest'});
+      }else if(!scan.active&&nodes[0]&&rect.height>=innerHeight-12)nodes[0].scrollIntoView({block:'nearest'});
+    }
+  }
+  function download(){
+    const url=URL.createObjectURL(new Blob([W.save(game)],{type:'application/json;charset=utf-8'}));
+    const a=el('a');a.download='windpost.json';a.href=url;
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    latest='已请求下载存档，请到下载目录确认。';
+  }
+  function hold(){
+    if(mode==='pause')return;
+    if(mode==='loading'){pending++;mode='play';}
+    prior=mode;mode='pause';scan.pause();latest='';render(true);
+  }
+  function resume(){
+    if(mode!=='pause')return;
+    if($('overview').open)$('overview').close();
+    mode=prior;scan.resume(performance.now());latest='已恢复，没有前进。';render(true);
+  }
+  function showOverview(){
+    $('largeMap').innerHTML=A.scene(data,window.innerWidth<540).replaceAll('day','largeDay');
+    $('largeMap').setAttribute('role','img');
+    $('largeMap').setAttribute('aria-label','当前 '+pair(data.pair)+'。目标 '+pair(data.route.target)+'。');
+  }
+  on('closeMap',resume);
+  $('overview').addEventListener('cancel',e=>{e.preventDefault();resume();});
+  function act(id){
+    if(mode==='pause'){resume();return;}
+    latest='';
+    if(id==='pause'){hold();return;}
+    if(id==='overview'){
+      hold();prior='play';showOverview();$('overview').showModal();return;
+    }
+    if(mode==='loading'&&id!=='download')pending++;
+    if(mode==='load'&&!['download','accept'].includes(id))importing=null;
+    if(id==='U'||id==='D'||id==='undo'||id==='confirmRestart'){
+      update(W.change(game,id==='confirmRestart'?'restart':id));mode='play';
+      latest=(id==='undo'?'已撤回。':id==='confirmRestart'?'已回到起点。':'刚才向'+dir(id)+'吹。')+pair(data.pair)+'。';
+    }else if(id==='next'||/^route\d+$/.test(id)){
+      update(W.choose(game,id==='next'?game.index+1:Number(id.slice(5))));mode='play';
+    }else if(/^chapter[0-2]$/.test(id)){
+      group=Number(id.at(-1));page=0;mode='chapter';
+    }else if(id==='flip')page=1-page;
+    else if(id==='textNext'||id==='textPrior'){
+      const n=data.route.flags.length;textPage=(textPage+n+(id==='textNext'?1:-1))%n;
+    }
+    else if(id==='speed'||id==='guard'){
+      const next={...game};
+      if(id==='speed')next.delay=nextValue(W.delays,game.delay);
+      else next.guard=nextValue(W.guards,game.guard);
+      update(next);latest='已设置为每项 '+seconds(game.delay)+'，防连按 '+game.guard+' 毫秒。';
+    }
+    else if(id==='press')testPress++;
+    else if(id==='scan'){
+      if(scan.active)scan.disable();else scan.enable(performance.now());
+      mode='play';
+      latest=scan.active?'轮选已开启。短按一次选中当前项。':'已改为手动。按 Esc 后再按一次空格可开启轮选。';
+    }else if(id==='download')download();
+    else if(id==='accept'){
+      update(importing);importing=null;mode='play';latest='已打开文件中的进度。';
+    }else{
+      mode=id;
+      if(mode==='test')testPress=0;
+      if(mode==='text')textPage=Math.min(data.path.length,data.route.flags.length-1);
+    }
+    render(true);
+    if(id==='scan'&&!scan.active)document.activeElement?.blur();
+  }
+  for(const [button,target] of [['routes','album'],['rules','rules'],['pause','pause'],['scan','scan'],['download','download']])on(button,()=>act(target));
+  on('upload',()=>{
+    if(mode==='pause'){resume();return;}
+    if(scan.active)scan.disable();
+    mode='play';render(false);$('file').click();
+  });
+  $('file').addEventListener('change',async e=>{
+    const file=e.target.files[0];e.target.value='';if(!file)return;
+    const token=++pending;mode='loading';latest='';render(true);
+    try{
+      if(file.size>16384)throw Error('存档超过 16 KiB');
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      if(token!==pending||mode!=='loading')return;
+      importing=W.load(text);mode='load';
+    }catch{
+      if(token!==pending||mode!=='loading')return;
+      mode='play';latest='无法核对存档，进度未改变。请用本游戏保存的 JSON。';
+    }
+    render(true);
+  });
+  const activation=e=>e.key===' '||e.key==='Enter';
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+    if(e.key==='Escape'){
+      e.preventDefault();if(e.repeat)return;
+      if(mode==='pause'){resume();return;}
+      if(scan.active)scan.disable();
+      act('play');document.activeElement?.blur();return;
+    }
+    if(e.key==='Tab'&&scan.active&&mode!=='pause'){
+      scan.disable();syncScan();put('hint','已切换为手动。按 Esc 后再按一次空格可重新启动轮选。');
+      return;
+    }
+    if(!activation(e))return;
+    const native=e.target.closest('button,summary,input,a,select,textarea');
+    if(!scan.active&&!scan.paused&&native){
+      if(e.repeat||scan.held!==null||performance.now()<scan.blocked)e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    const event=scan.down(e.code||e.key,performance.now(),e.repeat);
+    if(!event)return;
+    if(event.kind==='resume')resume();
+    else if(event.kind==='enable'){
+      latest='单键轮选已开启。当前航线保持不变。';render(true);
+    }else act(event.item);
+    syncScan();
+  });
+  document.addEventListener('keyup',e=>{
+    if(scan.up(e.code||e.key,performance.now())){e.preventDefault();syncScan();}
+  });
+  function away(){
+    const active=scan.active;scan.blur();
+    if(active&&mode!=='pause')hold();
+    syncScan();
+  }
+  window.addEventListener('blur',away);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)away();});
+  window.addEventListener('storage',e=>{
+    if(e.key===null||e.key===WindProgress.key){vault.compare();put('memory',vault.message);}
+  });
+  window.addEventListener('resize',()=>{
+    if(compact!==($('scene').clientWidth<610))art();
+    if($('overview').open)showOverview();
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>
+<!--
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 phonru
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+-->

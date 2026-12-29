@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>双鸥来信 · 两片天空，一阵风</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="routes.js"></script>
+<script defer src="core.js"></script>
+<script defer src="progress.js"></script>
+<script defer src="scan.js"></script>
+<script defer src="art.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap row ends">
+    <div class="row brand">
+      <svg viewBox="0 0 60 48" width="58" height="46" aria-hidden="true">
+        <path d="M2 16h15M0 25h20M9 34h13" fill="none" stroke="#86CAD6" stroke-width="3.4" stroke-linecap="round"/>
+        <g transform="rotate(-12 34 24)">
+          <rect x="16" y="9" width="41" height="31" rx="4" fill="#FAE8C4"/>
+          <path d="M17 11L36 25 56 11M17 38 31 23M42 23 56 38" fill="none" stroke="#CA4C32" stroke-width="2.6"/>
+          <circle cx="37" cy="25" r="5" fill="#CA4C32"/>
+        </g>
+      </svg>
+      <div><strong>双鸥来信</strong><span>两片天空，一阵风</span></div>
+    </div>
+    <nav aria-label="飞行工具" class="row">
+      <button id="routes">航线册</button>
+      <button id="rules">怎么玩</button>
+      <button id="pause">暂停</button>
+      <button id="scan" aria-pressed="false">单键轮选</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row ends heading">
+    <div class="row routeHead">
+      <span id="chapter"></span>
+      <h1 id="title"></h1>
+    </div>
+    <div class="row scores">
+      <span id="landed"></span><span id="full"></span>
+    </div>
+  </div>
+  <div class="layout">
+    <section id="atlas" aria-label="双鸥航线">
+      <div id="scene" role="img" aria-label="航线图"></div>
+      <div class="itinerary">
+        <div class="row ends">
+          <h2 id="task">把两只纸鸥送到旗巢</h2>
+          <span id="length"></span>
+        </div>
+        <div id="flights"></div>
+        <div id="stamps" class="row"></div>
+        <details id="transcript">
+          <summary>文字航线与已飞路线</summary>
+          <ol id="log"></ol>
+        </details>
+      </div>
+    </section>
+    <section id="controls" aria-label="操作">
+      <div id="scanLine" hidden>
+        <b id="scanState"></b><span id="scanDetail"></span>
+      </div>
+      <div class="card">
+        <div id="sectionLabel"></div>
+        <h2 id="heading" tabindex="-1"></h2>
+        <div id="info"></div>
+        <div id="buttons"></div>
+        <p id="message" role="status"></p>
+      </div>
+      <p id="hint">可点按钮或用 Tab 选中后按回车。单键操作时，先按一次空格启动轮选，再按一次选中。</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap row ends">
+  <span id="memory"></span>
+  <div class="row">
+    <button id="download">下载存档</button><button id="upload">读入存档</button>
+  </div>
+</footer>
+<input type="file" id="file" hidden accept=".json,application/json">
+<dialog id="overview" aria-label="查看整条航线">
+  <div class="row ends"><b>轮选暂停</b><button id="closeMap">返回飞行</button></div>
+  <div id="largeMap"></div>
+</dialog>
+<noscript>请在可运行本地 JavaScript 的现代浏览器里打开。</noscript>
+</body>
+</html>
